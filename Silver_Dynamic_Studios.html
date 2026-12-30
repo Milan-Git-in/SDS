@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Silver Dynamic Studios</title>
+<meta name="description" content="Silver Dynamic Studios crafts web applications, Discord bots and refined digital interfaces, from concept to launch.">
+<meta name="theme-color" content="#050608">
+<link rel="icon" href="https://i.ibb.co/Z6cSZgYB/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050608;--t:#eef1f6;--m:#8d95a3;--line:rgba(215,225,245,.13);--glass:rgba(18,21,28,.55)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t);font:400 15px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(70% 55% at 55% 0,rgba(150,170,205,.2),transparent 70%);pointer-events:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .4s}
+[hidden]{display:none!important}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(20px,5vw,64px)}
+.brand{display:flex;gap:10px;align-items:center;font-weight:600;letter-spacing:.04em}
+.brand img{width:26px;height:26px;border-radius:7px}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:8px 8px 8px 18px;border-radius:99px;background:var(--t);color:#07080b;font-weight:500;font-size:14px}
+.btn i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#07080b;color:#fff;transition:transform .3s}
+.btn:hover i{transform:rotate(45deg)}
+nav{position:fixed;z-index:5;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:2px;padding:5px;border:1px solid var(--line);border-radius:99px;background:var(--glass);backdrop-filter:blur(16px);white-space:nowrap}
+nav a{padding:6px 14px;border-radius:99px;font-size:13px;color:var(--m)}
+nav a:hover,nav a.on{background:rgba(255,255,255,.1);color:#fff}
+main{position:relative;z-index:1}
+section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:110px clamp(20px,6vw,96px)}
+h1,h2{font-weight:300;letter-spacing:-.035em;line-height:1.02}
+h1{font-size:clamp(46px,8.4vw,128px)}
+h2{font-size:clamp(34px,5vw,70px);margin-bottom:28px}
+.shine{background:linear-gradient(100deg,#8b93a3 20%,#fff 45%,#aeb7c8 60%,#eef1f6 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:s 7s linear infinite}
+@keyframes s{to{background-position:-250% 0}}
+.eyebrow{font:12px "JetBrains Mono",monospace;letter-spacing:.2em;color:var(--m);text-transform:uppercase;margin-bottom:18px}
+.lead{color:var(--m);max-width:42ch;margin:24px 0 28px}
+.right{align-self:flex-end;text-align:right;margin-right:4vw}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{position:relative;display:block;padding:26px;border:1px solid var(--line);border-radius:18px;background:var(--glass);backdrop-filter:blur(14px);overflow:hidden;transition:transform .25s ease-out,border-color .3s}
+.card:hover{border-color:rgba(230,238,255,.42)}
+.card:after{content:"";position:absolute;inset:0;background:radial-gradient(280px circle at var(--x,-300px) var(--y,-300px),rgba(210,225,255,.14),transparent 70%);pointer-events:none}
+.card h3{font-weight:500;font-size:22px;letter-spacing:-.02em;margin-bottom:8px}
+.card p{color:var(--m)}
+.card small{display:block;font:11px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--m);margin-bottom:34px}
+.half{width:min(640px,100%)}
+.half.r{align-self:flex-end}
+#contact{align-items:center;text-align:center}
+.actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+footer{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;padding:24px clamp(20px,6vw,96px) 90px;border-top:1px solid var(--line);color:var(--m);font-size:13px}
+.js .rv{opacity:0;translate:0 34px;transition:opacity .8s,translate .8s cubic-bezier(.16,1,.3,1),transform .25s,border-color .3s}
+.js .rv.in{opacity:1;translate:0 0}
+@media(max-width:760px){.grid{grid-template-columns:1fr}section{padding-inline:20px}.right{margin:0;text-align:left;align-self:flex-start}.right .lead{margin-left:0!important}nav a{padding:6px 10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shine{animation:none}.js .rv{opacity:1;translate:none;transition:none}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header>
+<a class="brand" href="#home"><img src="https://i.ibb.co/Z6cSZgYB/favicon.png" alt="">SILVER DYNAMIC</a>
+<a class="btn" href="#contact">Start a project <i>↗</i></a>
+</header>
+<nav aria-label="Sections"><a href="#home">Home</a><a href="#services">Services</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
+
+<main>
+<section id="home" data-shape="0">
+<p class="eyebrow">Silver Dynamic Studios</p>
+<h1>Software,<br><span class="shine">with purpose.</span></h1>
+<div class="right">
+<p class="lead" style="margin-left:auto">Thoughtfully crafted web applications, bots and interfaces, from initial concept to launch.</p>
+<a class="btn" href="#work">Explore our work <i>↓</i></a>
+</div>
+</section>
+
+<section id="services" data-shape="1">
+<div class="half">
+<p class="eyebrow">Our expertise</p>
+<h2>Crafted with care.<br>Built to perform.</h2>
+<div class="grid">
+<article class="card rv"><h3>Web applications</h3><p>Fast, focused digital products shaped around the needs of your users.</p></article>
+<article class="card rv"><h3>Discord bots</h3><p>Tailored community experiences with moderation, ticketing, music, AI chat and custom commands.</p></article>
+<article class="card rv"><h3>Interface design</h3><p>Refined, intuitive interfaces that balance visual sophistication with ease of use.</p></article>
+<article class="card rv"><h3>Profile platforms</h3><p>Personalised link-in-bio and identity pages with flexible design and customisation.</p></article>
+</div>
+</div>
+</section>
+
+<section id="work" data-shape="2">
+<p class="eyebrow">Selected work</p>
+<h2>From vision<br><span class="shine">to reality.</span></h2>
+<div class="grid">
+<a class="card rv" href="https://identities-dev.com" target="_blank" rel="noopener"><small>Profile platform</small><h3>identities.dev ↗</h3><p>A personalised link-in-bio platform with themes, custom links and room for individual expression.</p></a>
+<a class="card rv" href="https://katanith.com" target="_blank" rel="noopener"><small>Journal and analytics</small><h3>Katanith ↗</h3><p>Trade journaling, account protection rules, performance analytics and an economic calendar.</p></a>
+<article class="card rv"><small>Discord bot</small><h3>SDS Bot</h3><p>AI-powered chat, music, moderation and ticketing with HTML transcripts.</p></article>
+<a class="card rv" href="https://dontcare-dev.github.io/SDS-code-editor-/" target="_blank" rel="noopener"><small>Developer tool</small><h3>SDS Code Editor ↗</h3><p>A client-side code editor supporting six languages, with editing kept entirely in the browser.</p></a>
+</div>
+</section>
+
+<section id="contact" data-shape="4">
+<p class="eyebrow">Contact</p>
+<h2>Have a project in mind?<br><span class="shine">Let's bring it to life.</span></h2>
+<p class="lead">Share your objectives and project details. We can explore the right approach together.</p>
+<div class="actions">
+<a class="btn" href="mailto:milanprajapati366@gmail.com">Email us <i>↗</i></a>
+</div>
+</section>
+</main>
+<footer><span>© <span id="yr"></span> Silver Dynamic Studios</span><a href="https://www.tiktok.com/@silver.dev.studio" target="_blank" rel="noopener">TikTok ↗</a></footer>
+
+<script>
+document.documentElement.classList.add("js");
+yr.textContent = new Date().getFullYear();
+
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("in")), {threshold:.15});
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function card(el){
+  io.observe(el);
+  if (still) return;
+  el.addEventListener("pointermove", e => {
+    const r = el.getBoundingClientRect(), x = e.clientX-r.left, y = e.clientY-r.top;
+    el.style.setProperty("--x", x+"px"); el.style.setProperty("--y", y+"px");
+    el.style.transform = `perspective(900px) rotateX(${(.5-y/r.height)*5}deg) rotateY(${(x/r.width-.5)*5}deg)`;
+  });
+  el.addEventListener("pointerleave", () => el.style.transform = "");
+}
+document.querySelectorAll(".rv").forEach(card);
+
+const links = [...document.querySelectorAll("nav a")];
+const spy = new IntersectionObserver(es => es.forEach(e => e.isIntersecting &&
+  links.forEach(a => a.classList.toggle("on", a.hash === "#" + e.target.id))), {rootMargin:"-45% 0px -45% 0px"});
+document.querySelectorAll("section").forEach(s => spy.observe(s));
+</script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three";
+
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const small = innerWidth < 760;
+const renderer = new THREE.WebGLRenderer({canvas: gl, antialias: true, alpha: true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.25 : 1.75));
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, 1, .1, 50);
+camera.position.z = 9;
+
+// Round brilliant cut as a convex solid: each facet is a plane (normal, distance). Girdle radius = 1.
+const planes = [], G = .025, TABLE = .57, CROWN = 34.5, TOP = G + (1-TABLE)*Math.tan(CROWN*Math.PI/180);
+function facet(az, slope, up, radius, y){
+  const a = az*Math.PI/180, q = slope*Math.PI/180;
+  const n = new THREE.Vector3(Math.sin(q)*Math.cos(a), up*Math.cos(q), Math.sin(q)*Math.sin(a));
+  planes.push(new THREE.Vector4(n.x, n.y, n.z, n.dot(new THREE.Vector3(radius*Math.cos(a), y, radius*Math.sin(a)))));
+}
+planes.push(new THREE.Vector4(0, 1, 0, TOP));                                           // table
+for (let i=0;i<8;i++){
+  facet(i*45, CROWN, 1, 1, G);                                                          // crown mains
+  facet(i*45+22.5, 22, 1, TABLE*Math.cos(Math.PI/8), TOP);                              // stars
+  facet(i*45, 40.75, -1, 1, -G);                                                        // pavilion mains
+}
+for (let i=0;i<16;i++){
+  const az = i*22.5+11.25;
+  facet(az, 40.5, 1, 1, G); facet(az, 41.9, -1, 1, -G); facet(az, 90, 1, 1, 0);         // girdle halves
+}
+
+const mat = new THREE.ShaderMaterial({
+  defines: {N: planes.length, BOUNCES: small ? 4 : 7, AA: small ? 1 : 2},
+  uniforms: {planes:{value:planes}, inv:{value:new THREE.Matrix4()}, rot:{value:new THREE.Matrix3()}},
+  vertexShader: `varying vec3 wp;
+    void main(){ vec4 w = modelMatrix*vec4(position,1.); wp = w.xyz; gl_Position = projectionMatrix*viewMatrix*w; }`,
+  fragmentShader: `
+    precision highp float;
+    uniform vec4 planes[N]; uniform mat4 inv; uniform mat3 rot; varying vec3 wp;
+
+    // Photo studio: black room, hard-edged softboxes
+    float box(vec3 d, vec3 c, float w, float h){
+      c = normalize(c);
+      vec3 u = normalize(cross(c, vec3(.13,1.,.07))), v = cross(u, c);
+      float z = dot(d,c); if (z <= 0.) return 0.;
+      vec2 p = vec2(dot(d,u), dot(d,v))/z;
+      return (1.-smoothstep(w*.85, w, abs(p.x))) * (1.-smoothstep(h*.85, h, abs(p.y)));
+    }
+    vec3 studio(vec3 d){
+      vec3 c = vec3(.012,.015,.022) + vec3(.10,.11,.13)*pow(max(d.y,0.),2.);
+      c += vec3(7.)*box(d, vec3(-.6,.7,.5), .34, .22);
+      c += vec3(5.,5.3,6.)*box(d, vec3(.9,.25,.35), .09, .75);
+      c += vec3(4.5,4.2,4.)*box(d, vec3(-1.,-.05,-.15), .07, .8);
+      c += vec3(3.5)*box(d, vec3(.25,.9,-.5), .5, .12);
+      c += vec3(2.5)*box(d, vec3(.1,.15,1.), .12, .12);
+      c += vec3(3.)*box(d, vec3(.3,-.35,-.9), .45, .1);
+      c += vec3(2.)*box(d, vec3(-.35,-.8,.45), .2, .2);
+      return c;
+    }
+    float fresnel(float ci, float n1, float n2){
+      float st = n1/n2*sqrt(max(0.,1.-ci*ci));
+      if (st >= 1.) return 1.;
+      float ct = sqrt(1.-st*st);
+      float a = (n1*ci-n2*ct)/(n1*ci+n2*ct), b = (n2*ci-n1*ct)/(n2*ci+n1*ct);
+      return .5*(a*a+b*b);
+    }
+    // Follow one wavelength inside the stone, collecting whatever escapes at each facet
+    float trace(vec3 p, vec3 d, vec3 nIn, float ior, int ch){
+      float f = fresnel(-dot(d,nIn), 1., ior);
+      float sum = f*studio(rot*reflect(d,nIn))[ch], power = 1.-f;
+      d = refract(d, nIn, 1./ior);
+      for (int b=0;b<BOUNCES;b++){
+        float t = 1e5; vec3 n = vec3(0.,1.,0.);
+        for (int i=0;i<N;i++){
+          float den = dot(planes[i].xyz, d);
+          if (den > 1e-5){
+            float h = (planes[i].w - dot(planes[i].xyz, p))/den;
+            if (h < t){ t = h; n = planes[i].xyz; }
+          }
+        }
+        p += d*t;
+        float r = fresnel(dot(d,n), ior, 1.);
+        if (r < 1.) sum += power*(1.-r)*studio(rot*refract(d, -n, ior))[ch];
+        power *= r;
+        d = reflect(d, n);
+      }
+      return sum + power*studio(rot*d)[ch];
+    }
+    vec4 sampleRay(vec3 world){
+      vec3 ro = (inv*vec4(cameraPosition,1.)).xyz;
+      vec3 rd = normalize((inv*vec4(world,1.)).xyz - ro);
+      float near = -1e5, far = 1e5; vec3 n = vec3(0.);
+      for (int i=0;i<N;i++){
+        float den = dot(planes[i].xyz, rd), dist = planes[i].w - dot(planes[i].xyz, ro);
+        if (abs(den) < 1e-6){ if (dist < 0.) return vec4(0.); continue; }
+        float h = dist/den;
+        if (den < 0.){ if (h > near){ near = h; n = planes[i].xyz; } }
+        else far = min(far, h);
+      }
+      if (near > far || far < 0.) return vec4(0.);
+      vec3 p = ro + rd*near;
+      // 2.42 at the middle wavelength; spread slightly wider than real diamond so the fire reads on screen
+      return vec4(trace(p,rd,n,2.395,0), trace(p,rd,n,2.42,1), trace(p,rd,n,2.465,2), 1.);
+    }
+    vec3 aces(vec3 x){ return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14), 0., 1.); }
+    void main(){
+      vec3 dx = dFdx(wp), dy = dFdy(wp);
+      vec3 col = vec3(0.); float cover = 0.;
+      for (int x=0;x<AA;x++) for (int y=0;y<AA;y++){
+        vec2 o = (vec2(x,y)+.5)/float(AA) - .5;
+        vec4 c = sampleRay(wp + dx*o.x + dy*o.y);
+        col += aces(c.rgb*.9)*c.a; cover += c.a;
+      }
+      if (cover == 0.) discard;
+      gl_FragColor = vec4(pow(col/cover, vec3(1./2.2)), cover/float(AA*AA));
+    }`,
+  transparent: true
+});
+const gem = new THREE.Mesh(new THREE.SphereGeometry(1.2, 32, 16), mat);
+gem.renderOrder = 1;
+scene.add(gem);
+
+// Particle shapes: halo, knot, lattice, sphere, ring
+const N = small ? 4000 : 11000;
+const R = Math.random;
+function shape(fn){ const a = new Float32Array(N*3); for (let i=0;i<N;i++) a.set(fn(i), i*3); return a; }
+const j = s => (R()-.5)*s;
+const knot = new THREE.TorusKnotGeometry(1.5,.42,400,40).attributes.position;
+const shapes = [
+  shape(() => { const t = R()*6.283, r = 2.3+Math.pow(R(),3)*2.2; return [Math.cos(t)*r, j(.25)+Math.sin(t)*r*.22, Math.sin(t)*r*.6]; }),
+  shape(() => { const k = R()*knot.count|0; return [knot.getX(k)+j(.1), knot.getY(k)+j(.1), knot.getZ(k)+j(.1)]; }),
+  shape(() => { const p = [j(4.4), j(4.4), j(4.4)], free = R()*3|0; return p.map((v,n) => n===free ? v : Math.round(v/1.1)*1.1); }),
+  shape(i => { const y = 1-2*(i+.5)/N, r = Math.sqrt(1-y*y), t = i*2.39996; return [Math.cos(t)*r*2.2, y*2.2, Math.sin(t)*r*2.2]; }),
+  shape(() => { const t = R()*6.283, p = R()*6.283, r = .3*Math.sqrt(R()); return [(3+r*Math.cos(p))*Math.cos(t), (3+r*Math.cos(p))*Math.sin(t), r*Math.sin(p)]; })
+];
+// horizontal position per section, so the shape sits opposite the text
+const side = [.8, 1, 1.25, -1.2, 0];
+const pg = new THREE.BufferGeometry();
+pg.setAttribute("position", new THREE.BufferAttribute(shapes[0].slice(), 3));
+const pm = new THREE.PointsMaterial({color:0xcdd8ee, size:.022, transparent:true, opacity:.75, blending:THREE.AdditiveBlending, depthWrite:false});
+const points = new THREE.Points(pg, pm);
+scene.add(points);
+
+let current = 0, mx = 0, my = 0, span = 3;
+addEventListener("pointermove", e => { mx = e.clientX/innerWidth-.5; my = e.clientY/innerHeight-.5; }, {passive:true});
+function resize(){
+  renderer.setSize(innerWidth, innerHeight, false);
+  camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
+  span = innerWidth < 760 ? 0 : Math.min(3, 1.8*camera.aspect);
+}
+addEventListener("resize", resize); resize();
+const sections = [...document.querySelectorAll("section[data-shape]")];
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { current = +e.target.dataset.shape; if (still) requestAnimationFrame(draw); } }), {rootMargin:"-45% 0px -45% 0px"});
+sections.forEach(s => io.observe(s));
+
+let last = 0, floatY = 2.4, velocity = 0;
+const axisY = new THREE.Vector3(0,1,0), qSpin = new THREE.Quaternion(), qTilt = new THREE.Quaternion(),
+  qTarget = new THREE.Quaternion(), euler = new THREE.Euler(), qMat = new THREE.Matrix4();
+function draw(now){
+  const dt = Math.min(.05, (now-last)/1000 || .016); last = now;
+  const k = still ? 1 : 1-Math.pow(.04, dt), t = still ? 0 : now/1000;
+  const a = pg.attributes.position.array, b = shapes[current];
+  for (let i=0;i<a.length;i++) a[i] += (b[i]-a[i])*k;
+  pg.attributes.position.needsUpdate = true;
+  points.position.x += (side[current]*span-points.position.x)*k;
+  points.rotation.y = current === 4 ? Math.sin(t*.4)*.35 : t*.12 + mx*.6;
+  points.rotation.x = my*.4;
+  const narrow = innerWidth < 760;
+  const s = current === 0 ? (narrow ? .8 : 1.3) : .001;
+  gem.scale.setScalar(gem.scale.x + (s-gem.scale.x)*k);
+  gem.visible = gem.scale.x > .02;
+  // slow precession as quaternions, eased with slerp so pointer input never snaps
+  qSpin.setFromAxisAngle(axisY, t*.16);
+  qTilt.setFromEuler(euler.set(.62 + Math.sin(t*.23)*.14 + my*.45, mx*.5, Math.sin(t*.17)*.1));
+  qTarget.multiplyQuaternions(qTilt, qSpin);
+  gem.quaternion.slerp(qTarget, still ? 1 : 1-Math.exp(-dt*3));
+  // damped spring towards a gently drifting rest point
+  const hy = narrow ? 1.9 : .75;
+  if (still) floatY = hy;
+  else {
+    velocity += ((hy + Math.sin(t*.55)*.14 - floatY)*9 - velocity*4.5)*dt;
+    floatY += velocity*dt;
+  }
+  gem.position.set(span*.75, floatY, 0);
+  points.position.y += ((current === 0 ? hy : 0)-points.position.y)*k;
+  pm.opacity += ((current === 0 ? .12 : .6)-pm.opacity)*k;
+  gl.style.opacity = narrow && current !== 0 ? .5 : 1;
+  gem.updateMatrixWorld();
+  mat.uniforms.inv.value.copy(gem.matrixWorld).invert();
+  mat.uniforms.rot.value.setFromMatrix4(qMat.makeRotationFromQuaternion(gem.quaternion));
+  camera.position.x += (mx*.5-camera.position.x)*k;
+  camera.lookAt(0,0,0);
+  renderer.render(scene, camera);
+  if (!still) requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>
